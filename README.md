@@ -39,7 +39,7 @@ and attached to the [GitHub releases](https://github.com/n-kostadinov/jqpdf/rele
 <dependency>
   <groupId>dev.machineminds</groupId>
   <artifactId>jqpdf</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 </dependency>
 ```
 
