@@ -15,7 +15,7 @@ class JqpdfInfoTest {
     @Test
     void qpdfVersionMatchesBundledLibrary() {
         assertEquals("qpdf version " + Jqpdf.QPDF_VERSION, Jqpdf.qpdfVersion());
-        assertEquals("qpdf version 12.4.2", Jqpdf.qpdfVersion());
+        assertEquals("qpdf version 12.4.3", Jqpdf.qpdfVersion());
     }
 
     @Test

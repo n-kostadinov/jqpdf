@@ -9,7 +9,7 @@ kill the hosting JVM. They are CLI-only by design.
 jqpdf provides Java equivalents where they are meaningful:
 
 - `Jqpdf.qpdfVersion()` — the string the CLI's `--version` prints
-  (`qpdf version 12.4.2`), derived from the pinned Maven property
+  (`qpdf version 12.4.3`), derived from the pinned Maven property
   `qpdf.version`, so it always matches the bundled binaries.
 - `Jqpdf.qpdfCopyright()` — the copyright notice and Apache License 2.0
   text that the CLI's `--copyright` prints.

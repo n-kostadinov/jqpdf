@@ -1,6 +1,6 @@
 # qpdf feature coverage
 
-Audit of every qpdf 12.4.2 CLI feature (per `docs/qpdf-spec.md`, 140 options in
+Audit of every qpdf 12.4.3 CLI feature (per `docs/qpdf-spec.md`, 140 options in
 §5.1–§5.15) against the jqpdf Java API and its tests. This matrix is the
 authoritative answer to "is every qpdf feature accessible from Java, and is it
 verified against real PDFs?".
@@ -191,7 +191,7 @@ parser; not meaningful for a library (spec §5.3, `docs/guides/info-options.md`)
 |---|---|---|---|---|
 | `--is-encrypted` | `isEncrypted()` | ✓ | `isEncryptedDistinguishesEncryptedFiles` | |
 | `--requires-password` | `requiresPassword()` | ✓ | `requiresPasswordRecognizesTheCorrectPassword` | |
-| `--check` | `check()` | ✓ | `checkReportsOnValidFileWithoutErrors` | |
+| `--check` | `check()` | ✓ | `checkReportsOnValidFileWithoutErrors`; `checkFlagsHintTableClaimingMoreSharedGroupsThanObjects` (crafted linearization hint table) | the second test guards that the bundled natives carry qpdf 12.4.3's hint-count bound (GHSA-248r-xqc3-9538) |
 | `--show-encryption` | `showEncryption()` | ✓ | `hexEncryptionKeyOpensTheFileWithoutAPassword` | |
 | `--show-encryption-key` | `showEncryptionKey()` | ✓ | same | |
 | `--check-linearization` | `checkLinearization()` | ✓ | `checkLinearizationDistinguishesLinearizedFiles` (self-linearized output vs plain file) | |

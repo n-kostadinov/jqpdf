@@ -30,6 +30,6 @@ class JqpdfTest {
 
     @Test
     void qpdfVersionIsPinnedToMavenProperty() {
-        assertEquals("12.4.2", Jqpdf.QPDF_VERSION);
+        assertEquals("12.4.3", Jqpdf.QPDF_VERSION);
     }
 }

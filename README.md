@@ -79,7 +79,7 @@ mvn test
 ```
 
 The qpdf version is pinned as the Maven property `qpdf.version` (currently
-12.4.2); the fetch script, the JNI shim build, and `Jqpdf.QPDF_VERSION` all
+12.4.3); the fetch script, the JNI shim build, and `Jqpdf.QPDF_VERSION` all
 derive from it. Tests skip with a message when the binaries have not been
 fetched or the shim has not been built.
 

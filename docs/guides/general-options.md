@@ -48,7 +48,10 @@ Jqpdf.createJob()
 - `verbose()` — extra detail about what qpdf did (also affects several
   inspection outputs).
 - `deterministicId()` — derive the document `/ID` from a content digest so
-  identical operations produce identical IDs.
+  identical operations produce identical IDs. The bundled qpdf also does this
+  for unencrypted output whenever the JVM was started with
+  `SOURCE_DATE_EPOCH` set — see
+  [spec §10.4](../qpdf-spec.md#104-idempotency).
 - `allowWeakCrypto()` — permit writing RC4-encrypted files (see
   [encryption](encryption.md)).
 

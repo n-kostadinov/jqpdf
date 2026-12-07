@@ -39,7 +39,7 @@
     <maven.compiler.release>11</maven.compiler.release>
     <!-- qpdf release whose binaries are bundled and compiled against; keep in
          sync with scripts/fetch-qpdf-binaries and scripts/build-native-shim. -->
-    <qpdf.version>12.4.2</qpdf.version>
+    <qpdf.version>12.4.3</qpdf.version>
   </properties>
 
   <dependencies>

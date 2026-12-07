@@ -89,6 +89,27 @@ class InspectionOptionsTest {
     }
 
     @Test
+    void checkFlagsHintTableClaimingMoreSharedGroupsThanObjects() {
+        // Guards that the bundled natives carry qpdf 12.4.3's bound on
+        // linearization hint counts (GHSA-248r-xqc3-9538). Natives without it
+        // try to allocate ~2^31 hint entries for this fixture instead.
+        assumeTrue(nativeAvailable(), "native stack not available");
+        Path input = assumePdf("linearization-nshared-total.pdf");
+
+        JobResult result = Jqpdf.createJob()
+                .input(input.toString())
+                .check()
+                .run();
+
+        assertEquals(3, result.exitCode(),
+                "a damaged hint table is reported as a warning; warnings: " + result.warnText());
+        assertTrue(result.warnText().contains(
+                        "number of shared object groups exceeds number of objects in file"),
+                "the hint-table count must be bounded by the object count, got: "
+                        + result.warnText());
+    }
+
+    @Test
     @Tag("native-crypto")
     void isEncryptedDistinguishesEncryptedFiles() {
         assumeTrue(nativeAvailable(), "native stack not available");

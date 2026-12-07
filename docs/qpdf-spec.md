@@ -1,10 +1,10 @@
 # qpdf CLI Specification
 
-**Target:** the `qpdf` command-line tool, version **12.4.2** (Apache-2.0; the CLI itself
+**Target:** the `qpdf` command-line tool, version **12.4.3** (Apache-2.0; the CLI itself
 Artistic-2.0). This document specifies its complete functionality so that a JNI Java
 wrapper (`jqpdf`) can be designed and implemented from this spec alone.
 
-**Sources** (qpdf 12.4.2 checkout): `manual/cli.rst`, `manual/qpdf.1`,
+**Sources** (qpdf 12.4.3 checkout): `manual/cli.rst`, `manual/qpdf.1`,
 `manual/qpdf-job.rst`, `manual/json.rst`, `job.yml` (the canonical option registry that
 generates the CLI parser, the `QPDFJob` config API, the manual option blocks, the man
 page, the shell completions, and the job-JSON schema), `include/qpdf/QPDFJob.hh`,
@@ -257,7 +257,8 @@ Suppress warning output; exit code still 3 (see §3).
 **`--deterministic-id`** — `Config::deterministicId()`; JSON `"deterministicId"`.
 Generate the document `/ID` from a digest of significant output content instead of
 time/filename/randomness — same operation ⇒ same ID (per qpdf version). Incompatible
-with creating encrypted files. See idempotency (§10.4).
+with creating encrypted files. See idempotency (§10.4). With `SOURCE_DATE_EPOCH` set,
+qpdf behaves as if this option were given whenever the output is not encrypted (§10.4).
 
 **`--allow-weak-crypto`** — `Config::allowWeakCrypto()`; JSON `"allowWeakCrypto"`.
 Permit writing files encrypted with RC4 (40-bit keys, or 128-bit without AES); qpdf ≥ 11
@@ -637,10 +638,10 @@ Default: basename of the attached file.
 name. Default: basename of the attached file.
 
 **`--creationdate=date`** (attachment) — `AttConfig::creationdate`. PDF-format date
-(§10.8); default = current time.
+(§10.8); default = current time, or the `SOURCE_DATE_EPOCH` time in UTC when set (§10.4).
 
 **`--moddate=date`** (attachment) — `AttConfig::moddate`. PDF-format date; default =
-current time.
+current time, or the `SOURCE_DATE_EPOCH` time in UTC when set (§10.4).
 
 **`--mimetype=type/subtype`** (attachment) — `AttConfig::mimetype`. e.g.
 `application/pdf`, `image/png`. Not auto-detected; stored in the PDF's `/Subtype` field
@@ -1075,6 +1076,15 @@ qpdf is not byte-for-byte idempotent in general (random `/ID`, stream-length vs
 key-sorting interactions). Deterministic runs: process with `--deterministic-id` three
 times (`a → 1`, `1 → 2`, `2 → 3`); then `2.pdf` and `3.pdf` are byte-identical.
 For encrypted reproducible output add `--static-id --static-aes-iv` (testing only).
+
+**`SOURCE_DATE_EPOCH`** (qpdf ≥ 12.4.3, per reproducible-builds.org): a non-empty value
+must be a non-negative decimal integer — seconds since 1970-01-01 00:00:00 UTC — and
+replaces the current time. Unencrypted output then gets a deterministic `/ID`, as with
+`--deterministic-id`, and the default attachment dates (`--creationdate`, `--moddate`)
+are that time in UTC. Any other non-empty value is an error; an empty value counts as
+unset. Encrypted output does not become reproducible, since encryption uses random
+data. jqpdf: qpdf reads the variable from the environment the JVM was started with, so
+it applies to every job in the process and cannot be set per job.
 
 ### 10.5 Unicode passwords
 
