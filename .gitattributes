@@ -1,0 +1,4 @@
+# The scripts run under bash, also inside WSL on Windows, which cannot run a
+# CRLF file ("/usr/bin/env: 'bash\r'"). Keep them LF in every checkout,
+# whatever core.autocrlf says.
+scripts/* text eol=lf
